@@ -1,0 +1,783 @@
+{
+  "mode": "gemini",
+  "total_steps": 41,
+  "total_time_ms": 58640.94,
+  "trajectory": [
+    {
+      "test_id": "TC-001",
+      "step": 1,
+      "node": "agent_input",
+      "input": [
+        "Яка погода у Києві на 3 дні?"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:35.973585+00:00",
+      "elapsed_ms": 43.2
+    },
+    {
+      "test_id": "TC-001",
+      "step": 1,
+      "node": "agent",
+      "input": "Яка погода у Києві на 3 дні?",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 3
+          },
+          "id": "call_7999470143530064121",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:33:39.680669+00:00",
+      "elapsed_ms": 3750.3
+    },
+    {
+      "test_id": "TC-001",
+      "step": 1,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 3
+          },
+          "id": "call_7999470143530064121",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:39.682304+00:00",
+      "elapsed_ms": 3751.92
+    },
+    {
+      "test_id": "TC-001",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "city": "Kyiv",
+        "days": 3
+      },
+      "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 3 дн.)",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 3
+          },
+          "id": "call_7999470143530064121",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:33:39.683354+00:00",
+      "elapsed_ms": 3752.97
+    },
+    {
+      "test_id": "TC-001",
+      "step": 2,
+      "node": "agent_input",
+      "input": [
+        "Яка погода у Києві на 3 дні?",
+        "",
+        "Mock: Kyiv: 15°C, Хмарно (прогноз на 3 дн.)"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:39.683715+00:00",
+      "elapsed_ms": 3753.33
+    },
+    {
+      "test_id": "TC-001",
+      "step": 2,
+      "node": "agent",
+      "input": "Mock: Kyiv: 15°C, Хмарно (прогноз на 3 дн.)",
+      "output": "У Києві на 3 дні очікується температура 15°C, хмарно. Це демонстраційні дані, не реальний прогноз.",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:40.508836+00:00",
+      "elapsed_ms": 4578.46
+    },
+    {
+      "test_id": "TC-001",
+      "step": 2,
+      "node": "response",
+      "input": "Яка погода у Києві на 3 дні?",
+      "output": {
+        "answer": "У Києві на 3 дні очікується температура 15°C, хмарно. Це демонстраційні дані, не реальний прогноз.",
+        "status": "success",
+        "tools_used": [
+          "get_weather"
+        ],
+        "estimated_budget": null,
+        "data_source": "mock"
+      },
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:40.510304+00:00",
+      "elapsed_ms": 4579.92
+    },
+    {
+      "test_id": "TC-002",
+      "step": 1,
+      "node": "agent_input",
+      "input": [
+        "Скільки коштує рейс з Києва до Риму на 2027-01-17?"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:52.532365+00:00",
+      "elapsed_ms": 16601.99
+    },
+    {
+      "test_id": "TC-002",
+      "step": 1,
+      "node": "agent",
+      "input": "Скільки коштує рейс з Києва до Риму на 2027-01-17?",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "search_flights",
+          "args": {
+            "date": "2027-01-17",
+            "origin": "Kyiv",
+            "destination": "Rome"
+          },
+          "id": "call_12601221511272686708",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:33:53.111727+00:00",
+      "elapsed_ms": 17181.36
+    },
+    {
+      "test_id": "TC-002",
+      "step": 1,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "search_flights",
+          "args": {
+            "date": "2027-01-17",
+            "origin": "Kyiv",
+            "destination": "Rome"
+          },
+          "id": "call_12601221511272686708",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:53.113165+00:00",
+      "elapsed_ms": 17182.78
+    },
+    {
+      "test_id": "TC-002",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "date": "2027-01-17",
+        "origin": "Kyiv",
+        "destination": "Rome"
+      },
+      "output": "Mock: рейс Kyiv → Rome на 2027-01-17: від $260, умовна тривалість 2–3 год.",
+      "tool_calls": [
+        {
+          "name": "search_flights",
+          "args": {
+            "date": "2027-01-17",
+            "origin": "Kyiv",
+            "destination": "Rome"
+          },
+          "id": "call_12601221511272686708",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:33:53.115828+00:00",
+      "elapsed_ms": 17185.45
+    },
+    {
+      "test_id": "TC-002",
+      "step": 2,
+      "node": "agent_input",
+      "input": [
+        "Скільки коштує рейс з Києва до Риму на 2027-01-17?",
+        "",
+        "Mock: рейс Kyiv → Rome на 2027-01-17: від $260, умовна тривалість 2–3 год."
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:53.116314+00:00",
+      "elapsed_ms": 17185.93
+    },
+    {
+      "test_id": "TC-002",
+      "step": 2,
+      "node": "agent",
+      "input": "Mock: рейс Kyiv → Rome на 2027-01-17: від $260, умовна тривалість 2–3 год.",
+      "output": "Зверніть увагу: це демонстраційні (mock) дані, не актуальні пропозиції. Орієнтовна вартість перельоту з Києва до Риму на 2027-01-17 становить від 260 доларів США.",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:53.793453+00:00",
+      "elapsed_ms": 17863.08
+    },
+    {
+      "test_id": "TC-002",
+      "step": 2,
+      "node": "response",
+      "input": "Скільки коштує рейс з Києва до Риму на 2027-01-17?",
+      "output": {
+        "answer": "Зверніть увагу: це демонстраційні (mock) дані, не актуальні пропозиції. Орієнтовна вартість перельоту з Києва до Риму на 2027-01-17 становить від 260 доларів США.",
+        "status": "success",
+        "tools_used": [
+          "search_flights"
+        ],
+        "estimated_budget": null,
+        "data_source": "mock"
+      },
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:33:53.794436+00:00",
+      "elapsed_ms": 17864.05
+    },
+    {
+      "test_id": "TC-003",
+      "step": 1,
+      "node": "agent_input",
+      "input": [
+        "Знайди готель у Львові до 80 доларів за ніч на 3 ночі."
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:05.811616+00:00",
+      "elapsed_ms": 29881.23
+    },
+    {
+      "test_id": "TC-003",
+      "step": 1,
+      "node": "agent",
+      "input": "Знайди готель у Львові до 80 доларів за ніч на 3 ночі.",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "find_hotels",
+          "args": {
+            "nights": 3,
+            "city": "Lviv",
+            "max_price": 80
+          },
+          "id": "call_18441141606651292413",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:06.345959+00:00",
+      "elapsed_ms": 30415.59
+    },
+    {
+      "test_id": "TC-003",
+      "step": 1,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "find_hotels",
+          "args": {
+            "nights": 3,
+            "city": "Lviv",
+            "max_price": 80
+          },
+          "id": "call_18441141606651292413",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:06.347750+00:00",
+      "elapsed_ms": 30417.37
+    },
+    {
+      "test_id": "TC-003",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "nights": 3,
+        "city": "Lviv",
+        "max_price": 80
+      },
+      "output": "Mock: Lviv, готель від $80.00/ніч. За 3 ноч. разом: $240.00.",
+      "tool_calls": [
+        {
+          "name": "find_hotels",
+          "args": {
+            "nights": 3,
+            "city": "Lviv",
+            "max_price": 80
+          },
+          "id": "call_18441141606651292413",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:06.349147+00:00",
+      "elapsed_ms": 30418.77
+    },
+    {
+      "test_id": "TC-003",
+      "step": 2,
+      "node": "agent_input",
+      "input": [
+        "Знайди готель у Львові до 80 доларів за ніч на 3 ночі.",
+        "",
+        "Mock: Lviv, готель від $80.00/ніч. За 3 ноч. разом: $240.00."
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:06.349533+00:00",
+      "elapsed_ms": 30419.15
+    },
+    {
+      "test_id": "TC-003",
+      "step": 2,
+      "node": "agent",
+      "input": "Mock: Lviv, готель від $80.00/ніч. За 3 ноч. разом: $240.00.",
+      "output": "За результатами пошуку у Львові (демонстраційні дані, не є реальними пропозиціями):\n- Вартість за ніч: $80.00\n- Кількість ночей: 3\n- Загальна вартість проживання: $240.00",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:07.063604+00:00",
+      "elapsed_ms": 31133.23
+    },
+    {
+      "test_id": "TC-003",
+      "step": 2,
+      "node": "response",
+      "input": "Знайди готель у Львові до 80 доларів за ніч на 3 ночі.",
+      "output": {
+        "answer": "За результатами пошуку у Львові (демонстраційні дані, не є реальними пропозиціями):\n- Вартість за ніч: $80.00\n- Кількість ночей: 3\n- Загальна вартість проживання: $240.00",
+        "status": "success",
+        "tools_used": [
+          "find_hotels"
+        ],
+        "estimated_budget": null,
+        "data_source": "mock"
+      },
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:07.064592+00:00",
+      "elapsed_ms": 31134.21
+    },
+    {
+      "test_id": "TC-004",
+      "step": 1,
+      "node": "agent_input",
+      "input": [
+        "Порівняй погоду в Києві та Одесі на 2 дні."
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:19.086488+00:00",
+      "elapsed_ms": 43156.11
+    },
+    {
+      "test_id": "TC-004",
+      "step": 1,
+      "node": "agent",
+      "input": "Порівняй погоду в Києві та Одесі на 2 дні.",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 2
+          },
+          "id": "call_17588236354294319238",
+          "type": "tool_call"
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "days": 2,
+            "city": "Odesa"
+          },
+          "id": "call_17588236354294320959",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:19.607583+00:00",
+      "elapsed_ms": 43677.21
+    },
+    {
+      "test_id": "TC-004",
+      "step": 1,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 2
+          },
+          "id": "call_17588236354294319238",
+          "type": "tool_call"
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "days": 2,
+            "city": "Odesa"
+          },
+          "id": "call_17588236354294320959",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:19.608707+00:00",
+      "elapsed_ms": 43678.32
+    },
+    {
+      "test_id": "TC-004",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "city": "Kyiv",
+        "days": 2
+      },
+      "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 2 дн.)",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 2
+          },
+          "id": "call_17588236354294319238",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:19.612533+00:00",
+      "elapsed_ms": 43682.15
+    },
+    {
+      "test_id": "TC-004",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "days": 2,
+        "city": "Odesa"
+      },
+      "output": "Mock: Odesa: 18°C, Сонячно (прогноз на 2 дн.)",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "days": 2,
+            "city": "Odesa"
+          },
+          "id": "call_17588236354294320959",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:19.612544+00:00",
+      "elapsed_ms": 43682.16
+    },
+    {
+      "test_id": "TC-004",
+      "step": 2,
+      "node": "agent_input",
+      "input": [
+        "Порівняй погоду в Києві та Одесі на 2 дні.",
+        "",
+        "Mock: Kyiv: 15°C, Хмарно (прогноз на 2 дн.)",
+        "Mock: Odesa: 18°C, Сонячно (прогноз на 2 дн.)"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:19.613224+00:00",
+      "elapsed_ms": 43682.84
+    },
+    {
+      "test_id": "TC-004",
+      "step": 2,
+      "node": "agent",
+      "input": "Mock: Odesa: 18°C, Сонячно (прогноз на 2 дн.)",
+      "output": "Погода в Києві та Одесі (демонстраційні дані, не є реальним прогнозом):\n\nУ Києві очікується 15°C, хмарно.\nВ Одесі очікується 18°C, сонячно.\n\nТепліше в Одесі на 3 градуси.",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:20.435771+00:00",
+      "elapsed_ms": 44505.4
+    },
+    {
+      "test_id": "TC-004",
+      "step": 2,
+      "node": "response",
+      "input": "Порівняй погоду в Києві та Одесі на 2 дні.",
+      "output": {
+        "answer": "Погода в Києві та Одесі (демонстраційні дані, не є реальним прогнозом):\n\nУ Києві очікується 15°C, хмарно.\nВ Одесі очікується 18°C, сонячно.\n\nТепліше в Одесі на 3 градуси.",
+        "status": "success",
+        "tools_used": [
+          "get_weather",
+          "get_weather"
+        ],
+        "estimated_budget": null,
+        "data_source": "mock"
+      },
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:20.436593+00:00",
+      "elapsed_ms": 44506.21
+    },
+    {
+      "test_id": "TC-005",
+      "step": 1,
+      "node": "agent_input",
+      "input": [
+        "Сплануй бюджет подорожі з Києва до Риму на 2027-01-17 на 3 ночі: готель до 100 доларів за ніч, їжа 60 доларів на день."
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:32.492771+00:00",
+      "elapsed_ms": 56562.39
+    },
+    {
+      "test_id": "TC-005",
+      "step": 1,
+      "node": "agent",
+      "input": "Сплануй бюджет подорожі з Києва до Риму на 2027-01-17 на 3 ночі: готель до 100 доларів за ніч, їжа 60 доларів на день.",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "search_flights",
+          "args": {
+            "date": "2027-01-17",
+            "destination": "Rome",
+            "origin": "Kyiv"
+          },
+          "id": "call_103727518492379665",
+          "type": "tool_call"
+        },
+        {
+          "name": "find_hotels",
+          "args": {
+            "nights": 3,
+            "max_price": 100,
+            "city": "Rome"
+          },
+          "id": "call_103727518492379022",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:33.042808+00:00",
+      "elapsed_ms": 57112.44
+    },
+    {
+      "test_id": "TC-005",
+      "step": 1,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "search_flights",
+          "args": {
+            "date": "2027-01-17",
+            "destination": "Rome",
+            "origin": "Kyiv"
+          },
+          "id": "call_103727518492379665",
+          "type": "tool_call"
+        },
+        {
+          "name": "find_hotels",
+          "args": {
+            "nights": 3,
+            "max_price": 100,
+            "city": "Rome"
+          },
+          "id": "call_103727518492379022",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:33.044647+00:00",
+      "elapsed_ms": 57114.27
+    },
+    {
+      "test_id": "TC-005",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "date": "2027-01-17",
+        "destination": "Rome",
+        "origin": "Kyiv"
+      },
+      "output": "Mock: рейс Kyiv → Rome на 2027-01-17: від $260, умовна тривалість 2–3 год.",
+      "tool_calls": [
+        {
+          "name": "search_flights",
+          "args": {
+            "date": "2027-01-17",
+            "destination": "Rome",
+            "origin": "Kyiv"
+          },
+          "id": "call_103727518492379665",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:33.046886+00:00",
+      "elapsed_ms": 57116.51
+    },
+    {
+      "test_id": "TC-005",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "nights": 3,
+        "max_price": 100,
+        "city": "Rome"
+      },
+      "output": "Mock: Rome, готель від $100.00/ніч. За 3 ноч. разом: $300.00.",
+      "tool_calls": [
+        {
+          "name": "find_hotels",
+          "args": {
+            "nights": 3,
+            "max_price": 100,
+            "city": "Rome"
+          },
+          "id": "call_103727518492379022",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:33.046898+00:00",
+      "elapsed_ms": 57116.51
+    },
+    {
+      "test_id": "TC-005",
+      "step": 2,
+      "node": "agent_input",
+      "input": [
+        "Сплануй бюджет подорожі з Києва до Риму на 2027-01-17 на 3 ночі: готель до 100 доларів за ніч, їжа 60 доларів на день.",
+        "",
+        "Mock: рейс Kyiv → Rome на 2027-01-17: від $260, умовна тривалість 2–3 год.",
+        "Mock: Rome, готель від $100.00/ніч. За 3 ноч. разом: $300.00."
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:33.047398+00:00",
+      "elapsed_ms": 57117.02
+    },
+    {
+      "test_id": "TC-005",
+      "step": 2,
+      "node": "agent",
+      "input": "Mock: Rome, готель від $100.00/ніч. За 3 ноч. разом: $300.00.",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "calculate_budget",
+          "args": {
+            "nights": 3,
+            "flight_cost": 260,
+            "hotel_cost_per_night": 100,
+            "daily_food": 60
+          },
+          "id": "call_6445880662420279120",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:33.607610+00:00",
+      "elapsed_ms": 57677.24
+    },
+    {
+      "test_id": "TC-005",
+      "step": 2,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "calculate_budget",
+          "args": {
+            "nights": 3,
+            "flight_cost": 260,
+            "hotel_cost_per_night": 100,
+            "daily_food": 60
+          },
+          "id": "call_6445880662420279120",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:33.609108+00:00",
+      "elapsed_ms": 57678.73
+    },
+    {
+      "test_id": "TC-005",
+      "step": 2,
+      "node": "tools",
+      "input": {
+        "nights": 3,
+        "flight_cost": 260,
+        "hotel_cost_per_night": 100,
+        "daily_food": 60
+      },
+      "output": "Загальний бюджет: $740.00 (переліт $260.00, готель $100.00×3, їжа $60.00×3)",
+      "tool_calls": [
+        {
+          "name": "calculate_budget",
+          "args": {
+            "nights": 3,
+            "flight_cost": 260,
+            "hotel_cost_per_night": 100,
+            "daily_food": 60
+          },
+          "id": "call_6445880662420279120",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:34:33.610638+00:00",
+      "elapsed_ms": 57680.26
+    },
+    {
+      "test_id": "TC-005",
+      "step": 3,
+      "node": "agent_input",
+      "input": [
+        "Сплануй бюджет подорожі з Києва до Риму на 2027-01-17 на 3 ночі: готель до 100 доларів за ніч, їжа 60 доларів на день.",
+        "",
+        "Mock: рейс Kyiv → Rome на 2027-01-17: від $260, умовна тривалість 2–3 год.",
+        "Mock: Rome, готель від $100.00/ніч. За 3 ноч. разом: $300.00.",
+        "",
+        "Загальний бюджет: $740.00 (переліт $260.00, готель $100.00×3, їжа $60.00×3)"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:33.611063+00:00",
+      "elapsed_ms": 57680.68
+    },
+    {
+      "test_id": "TC-005",
+      "step": 3,
+      "node": "agent",
+      "input": "Загальний бюджет: $740.00 (переліт $260.00, готель $100.00×3, їжа $60.00×3)",
+      "output": "Зверніть увагу: дані про рейси та готелі є демонстраційними і не є актуальними пропозиціями.\n\nРозрахунок бюджету подорожі з Києва до Риму на 3 ночі (дата вильоту: 2027-01-17):\n- Вартість перельоту: $260.00\n- Вартість готелю: $100.00 за ніч (за 3 ночі: $300.00)\n- Витрати на харчування: $60.00 на день (за 3 дні: $180.00)\n\nЗагальний бюджет: $740.00.",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:34.569783+00:00",
+      "elapsed_ms": 58639.45
+    },
+    {
+      "test_id": "TC-005",
+      "step": 3,
+      "node": "response",
+      "input": "Сплануй бюджет подорожі з Києва до Риму на 2027-01-17 на 3 ночі: готель до 100 доларів за ніч, їжа 60 доларів на день.",
+      "output": {
+        "answer": "Зверніть увагу: дані про рейси та готелі є демонстраційними і не є актуальними пропозиціями.\n\nРозрахунок бюджету подорожі з Києва до Риму на 3 ночі (дата вильоту: 2027-01-17):\n- Вартість перельоту: $260.00\n- Вартість готелю: $100.00 за ніч (за 3 ночі: $300.00)\n- Витрати на харчування: $60.00 на день (за 3 дні: $180.00)\n\nЗагальний бюджет: $740.00.",
+        "status": "success",
+        "tools_used": [
+          "search_flights",
+          "find_hotels",
+          "calculate_budget"
+        ],
+        "estimated_budget": 740.0,
+        "data_source": "mock"
+      },
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:34:34.571065+00:00",
+      "elapsed_ms": 58640.68
+    }
+  ]
+}

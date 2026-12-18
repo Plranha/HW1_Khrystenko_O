@@ -1,0 +1,456 @@
+{
+  "mode": "offline_scripted",
+  "results": [
+    {
+      "expected": "max_steps",
+      "actual": {
+        "response": {
+          "answer": "Досягнуто ліміту кроків (1).",
+          "status": "max_steps",
+          "tools_used": [
+            "get_weather"
+          ],
+          "estimated_budget": null,
+          "data_source": "mock"
+        },
+        "step_count": 1,
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+            "status": "success"
+          }
+        ],
+        "elapsed_ms": 8.74,
+        "max_steps_reached": true,
+        "timed_out": false,
+        "loop_detected": false
+      },
+      "passed": true
+    },
+    {
+      "expected": "timeout",
+      "actual": {
+        "response": {
+          "answer": "Перевищено тайм-аут 0.1 сек.",
+          "status": "timeout",
+          "tools_used": [],
+          "estimated_budget": null,
+          "data_source": "mock"
+        },
+        "step_count": 1,
+        "tool_calls": [],
+        "elapsed_ms": 108.42,
+        "max_steps_reached": false,
+        "timed_out": true,
+        "loop_detected": false
+      },
+      "passed": true
+    },
+    {
+      "expected": "loop_detected",
+      "actual": {
+        "response": {
+          "answer": "Виявлено повторювані виклики інструменту.",
+          "status": "loop_detected",
+          "tools_used": [
+            "get_weather",
+            "get_weather"
+          ],
+          "estimated_budget": null,
+          "data_source": "mock"
+        },
+        "step_count": 3,
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+            "status": "success"
+          },
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "Kyiv",
+              "days": 1
+            },
+            "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+            "status": "success"
+          }
+        ],
+        "elapsed_ms": 8.89,
+        "max_steps_reached": false,
+        "timed_out": false,
+        "loop_detected": true
+      },
+      "passed": true
+    }
+  ],
+  "trajectory": [
+    {
+      "test_id": "max_steps",
+      "step": 1,
+      "node": "agent_input",
+      "input": [
+        "Яка погода у Києві?"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:36.931358+00:00",
+      "elapsed_ms": 5.76
+    },
+    {
+      "test_id": "max_steps",
+      "step": 1,
+      "node": "agent",
+      "input": "Яка погода у Києві?",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-0-0",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:32:36.931437+00:00",
+      "elapsed_ms": 5.84
+    },
+    {
+      "test_id": "max_steps",
+      "step": 1,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-0-0",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:36.932730+00:00",
+      "elapsed_ms": 7.14
+    },
+    {
+      "test_id": "max_steps",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "city": "Kyiv",
+        "days": 1
+      },
+      "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-0-0",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:32:36.933945+00:00",
+      "elapsed_ms": 8.35
+    },
+    {
+      "test_id": "max_steps",
+      "step": 1,
+      "node": "safety",
+      "input": "Яка погода у Києві?",
+      "output": "Досягнуто ліміту кроків (1).",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:36.934267+00:00",
+      "elapsed_ms": 8.67
+    },
+    {
+      "test_id": "max_steps",
+      "step": 1,
+      "node": "response",
+      "input": "Яка погода у Києві?",
+      "output": {
+        "answer": "Досягнуто ліміту кроків (1).",
+        "status": "max_steps",
+        "tools_used": [
+          "get_weather"
+        ],
+        "estimated_budget": null,
+        "data_source": "mock"
+      },
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:36.934691+00:00",
+      "elapsed_ms": 9.1
+    },
+    {
+      "test_id": "timeout",
+      "step": 1,
+      "node": "agent_input",
+      "input": [
+        "Яка погода у Києві?"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:36.938143+00:00",
+      "elapsed_ms": 12.55
+    },
+    {
+      "test_id": "timeout",
+      "step": 1,
+      "node": "safety",
+      "input": "Яка погода у Києві?",
+      "output": "Перевищено тайм-аут 0.1 сек.",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.042883+00:00",
+      "elapsed_ms": 117.3
+    },
+    {
+      "test_id": "timeout",
+      "step": 1,
+      "node": "response",
+      "input": "Яка погода у Києві?",
+      "output": {
+        "answer": "Перевищено тайм-аут 0.1 сек.",
+        "status": "timeout",
+        "tools_used": [],
+        "estimated_budget": null,
+        "data_source": "mock"
+      },
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.043257+00:00",
+      "elapsed_ms": 117.66
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 1,
+      "node": "agent_input",
+      "input": [
+        "Яка погода у Києві?"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.047575+00:00",
+      "elapsed_ms": 121.98
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 1,
+      "node": "agent",
+      "input": "Яка погода у Києві?",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-0-0",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:32:37.047676+00:00",
+      "elapsed_ms": 122.08
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 1,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-0-0",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.048509+00:00",
+      "elapsed_ms": 122.92
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 1,
+      "node": "tools",
+      "input": {
+        "city": "Kyiv",
+        "days": 1
+      },
+      "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-0-0",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:32:37.049288+00:00",
+      "elapsed_ms": 123.7
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 2,
+      "node": "agent_input",
+      "input": [
+        "Яка погода у Києві?",
+        "",
+        "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.050136+00:00",
+      "elapsed_ms": 124.54
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 2,
+      "node": "agent",
+      "input": "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-1-0",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:32:37.050205+00:00",
+      "elapsed_ms": 124.61
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 2,
+      "node": "tools_input",
+      "input": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-1-0",
+          "type": "tool_call"
+        }
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.050768+00:00",
+      "elapsed_ms": 125.17
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 2,
+      "node": "tools",
+      "input": {
+        "city": "Kyiv",
+        "days": 1
+      },
+      "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-1-0",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:32:37.051560+00:00",
+      "elapsed_ms": 125.97
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 3,
+      "node": "agent_input",
+      "input": [
+        "Яка погода у Києві?",
+        "",
+        "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+        "",
+        "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)"
+      ],
+      "output": "",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.052115+00:00",
+      "elapsed_ms": 126.52
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 3,
+      "node": "agent",
+      "input": "Mock: Kyiv: 15°C, Хмарно (прогноз на 1 дн.)",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Kyiv",
+            "days": 1
+          },
+          "id": "call-2-0",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-18T07:32:37.052158+00:00",
+      "elapsed_ms": 126.56
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 3,
+      "node": "safety",
+      "input": "Яка погода у Києві?",
+      "output": "Виявлено повторювані виклики інструменту.",
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.052175+00:00",
+      "elapsed_ms": 126.58
+    },
+    {
+      "test_id": "loop_detected",
+      "step": 3,
+      "node": "response",
+      "input": "Яка погода у Києві?",
+      "output": {
+        "answer": "Виявлено повторювані виклики інструменту.",
+        "status": "loop_detected",
+        "tools_used": [
+          "get_weather",
+          "get_weather"
+        ],
+        "estimated_budget": null,
+        "data_source": "mock"
+      },
+      "tool_calls": [],
+      "timestamp": "2026-12-18T07:32:37.052629+00:00",
+      "elapsed_ms": 127.03
+    }
+  ]
+}

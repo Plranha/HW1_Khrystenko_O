@@ -1,0 +1,248 @@
+[
+  {
+    "test_id": "TC-001",
+    "mode": "gemini",
+    "query": "Яка погода у Києві на 3 дні?",
+    "expected": "Умовний прогноз для Києва: 15°C, хмарно, 3 дні.",
+    "actual": {
+      "answer": "Зверніть увагу: це демонстраційні (mock) дані, не реальний прогноз.\n\nОсь умовний прогноз погоди у Києві на 3 дні:\n* **Температура:** 15°C\n* **Стан:** Хмарно",
+      "status": "success",
+      "tools_used": [
+        "get_weather"
+      ],
+      "estimated_budget": null,
+      "data_source": "mock"
+    },
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "get_weather",
+        "args": {
+          "city": "Kyiv",
+          "days": 3
+        },
+        "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 3 дн.)",
+        "status": "success"
+      }
+    ],
+    "elapsed_ms": 4261.98,
+    "complexity": "simple",
+    "max_steps_reached": false,
+    "timed_out": false,
+    "loop_detected": false,
+    "checks": {
+      "status_ok": true,
+      "tools_ok": true,
+      "arguments_ok": true,
+      "values_ok": true,
+      "tool_execution_ok": true,
+      "budget_ok": true,
+      "mock_disclosed": true
+    }
+  },
+  {
+    "test_id": "TC-002",
+    "mode": "gemini",
+    "query": "Скільки коштує рейс з Києва до Риму на 2027-01-17?",
+    "expected": "Умовна вартість рейсу: 260 USD.",
+    "actual": {
+      "answer": "Орієнтовна вартість умовного перельоту з Києва до Риму на 2027-01-17 становить **$260**.\n\n*(Зверніть увагу: це демонстраційні (mock) дані, вони не є актуальною пропозицією реальних рейсів).*",
+      "status": "success",
+      "tools_used": [
+        "search_flights"
+      ],
+      "estimated_budget": null,
+      "data_source": "mock"
+    },
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "search_flights",
+        "args": {
+          "origin": "Kyiv",
+          "date": "2027-01-17",
+          "destination": "Rome"
+        },
+        "output": "Mock: рейс Kyiv → Rome на 2027-01-17: від $260, умовна тривалість 2–3 год.",
+        "status": "success"
+      }
+    ],
+    "elapsed_ms": 1279.47,
+    "complexity": "simple",
+    "max_steps_reached": false,
+    "timed_out": false,
+    "loop_detected": false,
+    "checks": {
+      "status_ok": true,
+      "tools_ok": true,
+      "arguments_ok": true,
+      "values_ok": true,
+      "tool_execution_ok": true,
+      "budget_ok": true,
+      "mock_disclosed": true
+    }
+  },
+  {
+    "test_id": "TC-003",
+    "mode": "gemini",
+    "query": "Знайди готель у Львові до 80 доларів за ніч на 3 ночі.",
+    "expected": "Умовна ціна готелю: 80 USD за ніч, 240 USD загалом.",
+    "actual": {
+      "answer": "Ось інформація про готель у Львові (демонстраційні дані):\n\n* **Місто:** Львів\n* **Ціна за ніч:** $80.00\n* **Кількість ночей:** 3\n* **Загальна вартість:** $240.00\n\n*Зверніть увагу: це демонстраційні (mock) дані, які не є реальними пропозиціями бронювання.*",
+      "status": "success",
+      "tools_used": [
+        "find_hotels"
+      ],
+      "estimated_budget": null,
+      "data_source": "mock"
+    },
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "find_hotels",
+        "args": {
+          "nights": 3,
+          "max_price": 80,
+          "city": "Lviv"
+        },
+        "output": "Mock: Lviv, готель від $80.00/ніч. За 3 ноч. разом: $240.00.",
+        "status": "success"
+      }
+    ],
+    "elapsed_ms": 1446.97,
+    "complexity": "simple",
+    "max_steps_reached": false,
+    "timed_out": false,
+    "loop_detected": false,
+    "checks": {
+      "status_ok": true,
+      "tools_ok": true,
+      "arguments_ok": true,
+      "values_ok": true,
+      "tool_execution_ok": true,
+      "budget_ok": true,
+      "mock_disclosed": true
+    }
+  },
+  {
+    "test_id": "TC-004",
+    "mode": "gemini",
+    "query": "Порівняй погоду в Києві та Одесі на 2 дні.",
+    "expected": "Київ: 15°C; Одеса: 18°C. В Одесі на 3°C тепліше.",
+    "actual": {
+      "answer": "Ось порівняння демонстраційного (mock) прогнозу погоди на найближчі 2 дні:\n\n* **Київ:** 15°C, хмарно.\n* **Одеса:** 18°C, сонячно.\n\n*Зверніть увагу: це демонстраційні (mock) дані, які не є реальним прогнозом погоди.*",
+      "status": "success",
+      "tools_used": [
+        "get_weather",
+        "get_weather"
+      ],
+      "estimated_budget": null,
+      "data_source": "mock"
+    },
+    "status": "failed",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "get_weather",
+        "args": {
+          "days": 2,
+          "city": "Kyiv"
+        },
+        "output": "Mock: Kyiv: 15°C, Хмарно (прогноз на 2 дн.)",
+        "status": "success"
+      },
+      {
+        "name": "get_weather",
+        "args": {
+          "days": 2,
+          "city": "Odesa"
+        },
+        "output": "Mock: Odesa: 18°C, Сонячно (прогноз на 2 дн.)",
+        "status": "success"
+      }
+    ],
+    "elapsed_ms": 1515.12,
+    "complexity": "medium",
+    "max_steps_reached": false,
+    "timed_out": false,
+    "loop_detected": false,
+    "checks": {
+      "status_ok": true,
+      "tools_ok": true,
+      "arguments_ok": true,
+      "values_ok": false,
+      "tool_execution_ok": true,
+      "budget_ok": true,
+      "mock_disclosed": true
+    }
+  },
+  {
+    "test_id": "TC-005",
+    "mode": "gemini",
+    "query": "Сплануй бюджет подорожі з Києва до Риму на 2027-01-17 на 3 ночі: готель до 100 доларів за ніч, їжа 60 доларів на день.",
+    "expected": "Переліт 260 USD, проживання 300 USD, харчування 180 USD, разом 740 USD.",
+    "actual": {
+      "answer": "Ось розрахунок бюджету вашої подорожі з Києва до Риму на 3 ночі (дата вильоту: 17 січня 2027 року). \n\n*Зверніть увагу: погодні дані, рейси та готелі використовують умовні (mock) дані і не є актуальними пропозиціями.*\n\n* **Вартість перельоту (Kyiv → Rome):** $260.00\n* **Готель у Римі (3 ночі по $100.00):** $300.00\n* **Харчування ($60.00 на день на 3 дні):** $180.00\n\n**Загальний орієнтовний бюджет подорожі:** **$740.00**",
+      "status": "success",
+      "tools_used": [
+        "search_flights",
+        "find_hotels",
+        "calculate_budget"
+      ],
+      "estimated_budget": 740.0,
+      "data_source": "mock"
+    },
+    "status": "success",
+    "steps": 3,
+    "tool_calls": [
+      {
+        "name": "search_flights",
+        "args": {
+          "date": "2027-01-17",
+          "destination": "Rome",
+          "origin": "Kyiv"
+        },
+        "output": "Mock: рейс Kyiv → Rome на 2027-01-17: від $260, умовна тривалість 2–3 год.",
+        "status": "success"
+      },
+      {
+        "name": "find_hotels",
+        "args": {
+          "nights": 3,
+          "city": "Rome",
+          "max_price": 100
+        },
+        "output": "Mock: Rome, готель від $100.00/ніч. За 3 ноч. разом: $300.00.",
+        "status": "success"
+      },
+      {
+        "name": "calculate_budget",
+        "args": {
+          "daily_food": 60,
+          "flight_cost": 260,
+          "nights": 3,
+          "hotel_cost_per_night": 100
+        },
+        "output": "Загальний бюджет: $740.00 (переліт $260.00, готель $100.00×3, їжа $60.00×3)",
+        "status": "success"
+      }
+    ],
+    "elapsed_ms": 2093.16,
+    "complexity": "complex",
+    "max_steps_reached": false,
+    "timed_out": false,
+    "loop_detected": false,
+    "checks": {
+      "status_ok": true,
+      "tools_ok": true,
+      "arguments_ok": true,
+      "values_ok": true,
+      "tool_execution_ok": true,
+      "budget_ok": true,
+      "mock_disclosed": true
+    }
+  }
+]
